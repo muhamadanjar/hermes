@@ -1,0 +1,22 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:v1.0.7
+    container_name: hermes
+    restart: unless-stopped
+    working_dir: /workspace
+    command: ["gateway", "run"]
+    volumes:
+      - ./data:/opt/data
+      - ./workspace:/workspace
+      - ./secrets:/secrets:ro
+    environment:
+      HERMES_UID: "${HERMES_UID}"
+      HERMES_GID: "${HERMES_GID}"
+      HERMES_DASHBOARD: "1"
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: "${HERMES_DASHBOARD_BASIC_AUTH_USERNAME:?Set HERMES_DASHBOARD_BASIC_AUTH_USERNAME in .env}"
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: "${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:?Set HERMES_DASHBOARD_BASIC_AUTH_PASSWORD in .env}"
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: "${HERMES_DASHBOARD_BASIC_AUTH_SECRET:?Set HERMES_DASHBOARD_BASIC_AUTH_SECRET in .env}"
+
+    ports:
+      - "127.0.0.1:8642:8642"
+      - "127.0.0.1:9119:9119"
